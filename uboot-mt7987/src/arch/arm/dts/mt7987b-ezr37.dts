@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-2.0
+
+#include "mt7987a-spim-nand-rfb.dts"
+#include <dt-bindings/input/input.h>
+
+/ {
+	model = "EZR37";
+	compatible = "ezr37", "mediatek,mt7987b", "mediatek,mt7987";
+
+	aliases {
+		ethernet0 = &eth0;
+	};
+
+	memory {
+		device_type = "memory";
+		reg = <0 0x40000000 0 0x20000000>;
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		reset {
+			label = "reset";
+			linux,code = <KEY_RESTART>;
+			gpios = <&pio 1 GPIO_ACTIVE_LOW>;
+		};
+	};
+};
+
+/* GMAC0 connects directly to the RTL8211FS, not the RFB switch. */
+&eth0 {
+	/delete-property/ mediatek,switch;
+	/delete-property/ reset-gpios;
+	status = "okay";
+	phy-mode = "sgmii";
+	phy-handle = <&phy3>;
+
+	/delete-node/ fixed-link;
+
+	phy3: ethernet-phy@3 {
+		compatible = "ethernet-phy-ieee802.3-c22";
+		reg = <3>;
+		reset-gpios = <&pio 42 GPIO_ACTIVE_LOW>;
+		reset-assert-us = <20000>;
+		reset-deassert-us = <100000>;
+	};
+};
+
+/* Keep the WAN port out of U-Boot, including automatic network retries. */
+&eth1 {
+	status = "disabled";
+};
+
+&eth2 {
+	status = "disabled";
+};
+
+&afe {
+	status = "disabled";
+};
+
+&spi1 {
+	status = "disabled";
+};
+
+&spi2 {
+	status = "disabled";
+};

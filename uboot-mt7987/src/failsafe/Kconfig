@@ -1,0 +1,23 @@
+#
+# Failsafe Web UI
+#
+
+config WEBUI_FAILSAFE
+	bool "Enable Failsafe Web UI"
+	select MTK_TCP
+	select MTK_HTTPD
+	default n
+	help
+	  Enable Web based failsafe UI
+
+config WEBUI_FAILSAFE_FALLBACK_IP
+	string "Fallback IPv4 address for Web recovery"
+	depends on WEBUI_FAILSAFE && USE_NETMASK
+	help
+	  If set, use ipaddr and netmask from the environment as a pair.
+	  With a missing or invalid pair or an unconfigured environment,
+	  use this IPv4 address and CONFIG_NETMASK during Web recovery only.
+	  Leave empty to keep the current network settings.
+
+config WEBUI_FAILSAFE_FALLBACK
+	def_bool WEBUI_FAILSAFE && USE_NETMASK && WEBUI_FAILSAFE_FALLBACK_IP != ""
