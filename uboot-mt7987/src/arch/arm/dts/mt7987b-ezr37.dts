@@ -5,7 +5,9 @@
 
 / {
 	model = "EZR37";
-	compatible = "ezr37", "mediatek,mt7987b", "mediatek,mt7987";
+	/* Factory U-Boot checks the SPI NAND RFB prefix in order for BL33 and FIP upgrades. */
+	compatible = "mediatek,mt7987", "mediatek,mt7987-spim-nand-rfb",
+		     "mediatek,mt7987b", "ezr37";
 
 	aliases {
 		ethernet0 = &eth0;

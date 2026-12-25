@@ -4,7 +4,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=uboot-mt7987
 PKG_VERSION:=2026.01.23
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=GPL-2.0 GPL-2.0+ BSD-3-Clause
 PKG_LICENSE_FILES:=Licenses/README tf-a/license.rst
 PKG_TARGETS:=bin
